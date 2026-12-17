@@ -1,0 +1,178 @@
+.sgEntry,
+.sgReview {
+  background: linear-gradient(100deg, #eeefff, #f6f8ff);
+  border: 1px solid #e2e5fc;
+  padding: 14px 18px;
+  border-radius: 13px;
+  margin: 12px 0;
+  color: #414a70;
+  overflow-wrap: anywhere;
+}
+.sgEntry,
+.sgActions,
+.sgDesk h2,
+.sgTick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.sgEntry svg,
+.sgDesk h2 svg {
+  color: var(--p);
+}
+.sgEntry span {
+  display: inline-block;
+  margin-left: 14px;
+  color: #666e88;
+  font-size: 13px;
+}
+.sgEntry button {
+  color: var(--p);
+}
+.sgReview small {
+  display: block;
+  margin-top: 7px;
+  line-height: 1.65;
+}
+.sgReview p {
+  margin: 4px 0;
+}
+.sgFlag {
+  background: #fff7ee;
+  color: #88430f;
+  border-color: #ffdebd;
+}
+.sgFlag > div + div {
+  border-top: 1px solid #f4dec6;
+  padding-top: 10px;
+  margin-top: 10px;
+}
+.sgDesk {
+  max-width: 1080px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.sgDesk h2 {
+  font-size: 19px;
+  margin: 10px 0;
+}
+.sgDesk section {
+  margin: 14px 0;
+  padding: 22px;
+}
+.sgDesk textarea {
+  width: 100%;
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 14px;
+  resize: vertical;
+}
+.sgDesk p {
+  line-height: 1.7;
+  margin: 8px 0;
+  color: #626c86;
+}
+.sgActions {
+  justify-content: space-between;
+  margin: 10px 0;
+}
+.sgDesk .row {
+  flex-wrap: wrap;
+}
+.sgDesk form + form,
+.sgEvidence,
+.sgIdea {
+  border-top: 1px solid var(--b);
+  padding-top: 16px;
+  margin-top: 15px;
+}
+.sgGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+.sgGrid label:not(.sgTick) {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  color: #485069;
+  font-weight: 500;
+}
+.sgGrid select,
+.sgGrid input {
+  max-width: 100%;
+  height: 39px;
+}
+.sgTick {
+  cursor: pointer;
+}
+.sgTick input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--p);
+}
+.sgTarget {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) 84px;
+}
+.sgDesk details {
+  margin: 10px 0;
+}
+.sgDesk summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #5056ac;
+  padding: 5px 0;
+}
+.sgPick {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  text-align: left;
+  padding: 14px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  gap: 6px;
+}
+.sgPick[aria-pressed="true"] {
+  background: #f4f3ff;
+  border-color: var(--p);
+}
+.sgPick b {
+  color: var(--p);
+}
+.sgPick small {
+  color: #68718c;
+}
+.sgStick {
+  position: sticky;
+  bottom: 10px;
+  background: white;
+  padding: 14px;
+  border: 1px solid #dce0ff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px #35347a16;
+  z-index: 2;
+}
+.sgStick p {
+  margin: 0;
+}
+@media (max-width: 820px) {
+  .sgGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sgDesk section {
+    padding: 14px;
+  }
+  .sgEntry span {
+    display: block;
+    margin: 4px 0;
+  }
+  .sgStick {
+    position: static;
+  }
+}

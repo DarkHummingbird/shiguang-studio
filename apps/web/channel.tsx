@@ -1,3 +1,4 @@
+import { ReviewReport } from "./mission";
 import React, { useState, useEffect } from "react";
 import { useApp, Form, Line, Empty, money } from "./ui";
 import { canReview, Approval, ReviewInfo } from "./teamwork";
@@ -617,6 +618,7 @@ function Mobile() {
           <p>
             {p.fact.proof} · {p.fact.until}
           </p>
+          <ReviewReport p={p} />
           <ReviewInfo p={p} />
           <Output p={p} />
           <p>{p.body}</p>

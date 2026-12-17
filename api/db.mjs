@@ -16,7 +16,7 @@ export const hash = (x) =>
       .digest("hex"),
   uid = randomUUID;
 export const names =
-  "accounts products skus works sources topics projects assets versions releases publications snapshots watch feeds alerts jobs ledger batches connections lookups evaluations scripts sheets schedules receipts experiments allocations matrices rules runs policies weeks grants rollouts journeys dialogues".split(
+  "accounts products skus works sources topics projects assets versions releases publications snapshots watch feeds alerts jobs ledger batches connections lookups evaluations scripts sheets schedules receipts experiments allocations matrices rules runs policies weeks grants rollouts journeys dialogues missions".split(
     " ",
   );
 export function check(ok, message = "无权访问", status = 403) {

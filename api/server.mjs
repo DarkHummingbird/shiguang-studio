@@ -1,3 +1,4 @@
+import { askTeam, dispatch, missionView } from "./mission.mjs";
 import { teamAction } from "./teamwork.mjs";
 import { assistant, annotate } from "./assist.mjs";
 import { track, record, dashboard, aggregate } from "./journey.mjs";
@@ -159,10 +160,15 @@ app.get("/api/workspaceReport", async (req, res) => {
     }),
   );
 });
+app.post("/api/agents/interpret", async (req, res) => {
+  check(ops(req.user));
+  res.json(askTeam(await read(req.user), req.user, req.body));
+});
 app.get("/api/state", async (req, res) => {
   let u = req.user,
     d = await read(u);
   await workspaceView(u, d);
+  missionView(d, u);
   extendView(d, u);
   results(d, u);
   if (!ops(u))
@@ -354,6 +360,7 @@ app.post("/api/command", async (req, res) => {
         let r =
           rotated ??
           (await workspace(d, u, b, c)) ??
+          dispatch(d, u, b) ??
           teamAction(d, u, b) ??
           assistant(d, u, b) ??
           annotate(d, u, b) ??

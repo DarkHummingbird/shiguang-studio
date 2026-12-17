@@ -224,6 +224,10 @@ export function itemChange(d, u, b) {
             b.budget <= d.settings.limit,
           "请核对截止日及预算，不能低于已用和预占或超过团队上限",
         );
+        valid(
+          p.missionLimit == null || b.budget <= p.missionLimit,
+          "不能超过该推广任务分配的单稿上限",
+        );
         let previous = p.owner,
           roster = p.collaborators || [];
         Object.assign(p, {

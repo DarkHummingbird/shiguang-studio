@@ -68,7 +68,13 @@ export function record(d, u, b, result) {
     v.verdict = b.action === "approve" ? "通过" : "退回";
     v.reviewed = date();
   }
-  for (const id of ["adopt", "runFlow", "variant", "series"].includes(b.action)
+  for (const id of [
+    "adopt",
+    "runFlow",
+    "variant",
+    "series",
+    "missionStart",
+  ].includes(b.action)
     ? result.ids || []
     : []) {
     let p = find(d.projects, id),

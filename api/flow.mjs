@@ -1,3 +1,4 @@
+import { sevenDay, hypothesis } from "./diagnose.mjs";
 import { uid, find, day, valid, check, date, hash } from "./db.mjs";
 import {
   ops,
@@ -214,30 +215,15 @@ export function report(d, now = Date.now(), force = false) {
       });
   }
 }
-export function followMetrics(d, publication) {
+export function followMetrics(d, publication, manual = false) {
   if (
-    !d.settings.routine?.on ||
-    !d.settings.routine.review ||
+    (!manual && (!d.settings.routine?.on || !d.settings.routine.review)) ||
     d.settings.paused
   )
     return;
   for (let r of d.publications) {
     if (publication && r.id !== publication) continue;
-    let snap = d.snapshots
-      .filter(
-        (x) =>
-          x.publication === r.id &&
-          x.window === "7d" &&
-          x.flow === "自然" &&
-          !x.withdrawn,
-      )
-      .sort((a, b) => {
-        let order = ["模拟平台", "人工", "CSV"];
-        return (
-          order.indexOf(a.source) - order.indexOf(b.source) ||
-          b.revision - a.revision
-        );
-      })[0];
+    const snap = sevenDay(d.snapshots, r.id);
     let prior = d.topics.find((q) => q.parent === r.id && q.loop);
     if (!snap || !(snap.values.exposure > 0) || snap.values.clicks == null) {
       delete r.diagnosis;
@@ -255,28 +241,7 @@ export function followMetrics(d, publication) {
     let v = find(d.versions, find(d.releases, r.release).version),
       p = v.draft,
       t = find(d.topics, p.topic);
-    let rate = snap.values.clicks / snap.values.exposure,
-      low =
-        rate <
-        (p.goal === "商品点击率" && p.threshold != null
-          ? p.threshold / 10000
-          : 0.04);
-    let analysis = {
-      snapshot: snap.id,
-      revision: snap.revision,
-      rate,
-      source: snap.source,
-      variable: low
-        ? p.parts[0].asset !== p.fact?.image && p.fact?.image
-          ? "首镜商品图"
-          : "首句文案"
-        : "结尾引导",
-      hypothesis: low
-        ? p.parts[0].asset !== p.fact?.image && p.fact?.image
-          ? "保持时长和文案，将商品首次露出提前至首镜，观察点击率"
-          : "保留首镜画面和时长，只改开场提问，观察点击率"
-        : "保持时长与商品出场时机，只改结尾引导，观察点击成交率",
-    };
+    const analysis = hypothesis(p, snap);
     if (
       prior &&
       r.diagnosis?.snapshot === snap.id &&

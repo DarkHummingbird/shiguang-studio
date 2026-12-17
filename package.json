@@ -31,7 +31,7 @@
     "db": "bash scripts/db.sh",
     "start": "npm run db && npm run build && node scripts/start.mjs",
     "test": "node test/sample.mjs && node --test test/*.test.mjs",
-    "browser": "node test/browser.mjs && node test/browser2.mjs && node test/browser3.mjs && node test/empty.mjs && node test/browser4.mjs && node test/browser5.mjs && node test/browser6.mjs && node test/browser7.mjs && node test/browser8.mjs && node test/browser9.mjs && node test/browserReview.mjs && node test/browserAccess.mjs && node test/browserAdvanced.mjs && node test/browserRelease.mjs && node test/browserTeam.mjs",
+    "browser": "node test/browser.mjs && node test/browser2.mjs && node test/browser3.mjs && node test/empty.mjs && node test/browser4.mjs && node test/browser5.mjs && node test/browser6.mjs && node test/browser7.mjs && node test/browser8.mjs && node test/browser9.mjs && node test/browserReview.mjs && node test/browserAccess.mjs && node test/browserAdvanced.mjs && node test/browserRelease.mjs && node test/browserTeam.mjs && node test/browserMission.mjs",
     "compare": "node test/compare.mjs",
     "capacity": "node test/capacity.mjs",
     "provision": "node scripts/provision.mjs",

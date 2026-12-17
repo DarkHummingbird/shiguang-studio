@@ -15,6 +15,7 @@ import {
   Approval,
   Inbox,
 } from "./teamwork";
+import { MissionEntry, MissionDesk, ReviewReport } from "./mission";
 import { Assistant } from "./assist";
 import "./scale.css";
 import { Brands, TaskStyle } from "./workspace";
@@ -460,7 +461,11 @@ function App() {
               ) : id ? (
                 <Project p={get("projects", id)} />
               ) : i === 0 && !j ? (
-                <Home />
+                route.startsWith("#0/0//agents/") ? (
+                  <MissionDesk />
+                ) : (
+                  <Home />
+                )
               ) : i === 0 && j === 2 ? (
                 <Inbox />
               ) : (i === 4 && j === 1) || (i === 6 && j === 1) ? (
@@ -615,6 +620,7 @@ function Home() {
     pending = d.projects.filter((x) => !x.closed && x.status !== "已通过");
   return (
     <div className="dash">
+      <MissionEntry />
       <Brief />
       <Routine />
       {d.feeds.some((f) => !f.initial && (f.paused || f.fail > 0)) && (
@@ -1286,6 +1292,7 @@ function Project({ p }: any) {
             />
           </label>
         )}
+        <ReviewReport p={p} />
         <ReviewInfo p={p} />
         <ScheduleButton p={p} />
         <Variants p={p} />

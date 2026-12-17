@@ -48,8 +48,8 @@ try {
     assert.equal(r.rows[0].data.values.orders, 0);
   };
   await c.query("savepoint before7");
-  await migrate(5, 9);
-  await migrate(1, 9);
+  await migrate(5, 10);
+  await migrate(1, 10);
   await verify();
   await c.query("rollback to savepoint before7");
   await verify();

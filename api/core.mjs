@@ -1,3 +1,5 @@
+import { sevenDay } from "./diagnose.mjs";
+import { inspectCopy, inspectProject } from "./review.mjs";
 import {
   notify,
   editors,
@@ -78,22 +80,8 @@ export function verify(d, p) {
     }
   for (let id of refs(p))
     valid(allowed(find(d.assets, id), p), "素材过期、撤权、平台或规格不符");
-  let lines = [
-    p.body,
-    p.title,
-    ...p.parts.map((x) => x.text),
-    (p.tracks?.words || []).map((x) => x.text).join(""),
-    ...(p.tracks?.layers || []).map((x) => x.text),
-  ].join(" ");
-  for (let word of (p.profile?.values.avoid || "")
-    .split(/[,，、]/)
-    .map((x) => x.trim())
-    .filter(Boolean))
-    valid(!lines.includes(word), "请移除偏好中禁用的表达 · " + word);
-  valid(
-    !/包治|百分百|100%有效|绝对有效/.test(lines),
-    "请删除未经核实的绝对化承诺",
-  );
+  const issue = inspectCopy(p, s)[0];
+  if (issue) valid(false, issue.where + " · " + issue.why + " · " + issue.fix);
 }
 export function adopt(d, u, b) {
   check(ops(u));
@@ -101,6 +89,12 @@ export function adopt(d, u, b) {
     s = find(d.skus, t.sku);
   if (t.loop) {
     check(hasAccount(d, u, t.control.account));
+    if (t.observation?.snapshot)
+      check(
+        sevenDay(d.snapshots, t.parent)?.id === t.observation.snapshot,
+        "来源快照已变化，请重新复盘",
+        409,
+      );
     valid(
       !t.withdrawn &&
         Array.isArray(b.accounts) &&
@@ -507,10 +501,16 @@ export function execute(d, u, b) {
 }
 export function view(d, u) {
   membershipView(d, u);
+  d.missions = ops(u)
+    ? (d.missions || []).filter((m) =>
+        m.spec.targets.every((t) => hasAccount(d, u, t.account)),
+      )
+    : [];
   limitView(d, u);
   if (d.settings.subscriptions?.[u.id] === false)
     d.alerts = d.alerts.filter((a) => !a.work);
   d.projects = d.projects.filter((p) => see(u, p));
+  for (const p of d.projects) p.reviewReport = inspectProject(d, p);
   d.scripts = d.scripts.filter((t) => !t.withdrawn);
   d.alerts = d.alerts.filter(
     (a) => !a.project || d.projects.some((p) => p.id === a.project),
