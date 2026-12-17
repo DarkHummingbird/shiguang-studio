@@ -1,0 +1,44 @@
+{
+  "name": "shiguang-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "express": "^5.3.0",
+    "fflate": "^0.8.4",
+    "lucide-react": "^1.93.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.0.2"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/build.mjs",
+    "db": "bash scripts/db.sh",
+    "start": "npm run db && npm run build && node scripts/start.mjs",
+    "test": "node test/sample.mjs && node --test test/*.test.mjs",
+    "browser": "node test/browser.mjs && node test/browser2.mjs && node test/browser3.mjs && node test/empty.mjs && node test/browser4.mjs && node test/browser5.mjs && node test/browser6.mjs && node test/browser7.mjs && node test/browser8.mjs && node test/browser9.mjs && node test/browserReview.mjs && node test/browserAccess.mjs && node test/browserAdvanced.mjs && node test/browserRelease.mjs && node test/browserTeam.mjs",
+    "compare": "node test/compare.mjs",
+    "capacity": "node test/capacity.mjs",
+    "provision": "node scripts/provision.mjs",
+    "health": "node scripts/health.mjs",
+    "vault": "node scripts/vault.mjs",
+    "backup": "node scripts/backup.mjs snapshot",
+    "restore": "node scripts/backup.mjs restore",
+    "check": "tsc && node scripts/check.mjs"
+  }
+}

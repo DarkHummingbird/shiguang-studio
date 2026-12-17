@@ -1,0 +1,274 @@
+{
+  "mode": "fixture",
+  "asOf": "2026-12-17T08:00:00+08:00",
+  "workspace": "日常研究所",
+  "accounts": [
+    "抖音 · 日常研究所",
+    "小红书 · 日常研究所",
+    "抖音 · 拾光家居",
+    "小红书 · 拾光家居"
+  ],
+  "members": [
+    {
+      "n": "林晓",
+      "role": "负责人"
+    },
+    {
+      "n": "韩宁",
+      "role": "运营"
+    },
+    {
+      "n": "周然",
+      "role": "制作"
+    },
+    {
+      "n": "陈珂",
+      "role": "审核人"
+    }
+  ],
+  "products": [
+    {
+      "n": "织物去渍喷雾",
+      "img": 4,
+      "variants": [
+        {
+          "id": "G1-S1",
+          "name": "标准装 · 300 ml"
+        },
+        {
+          "id": "G1-S2",
+          "name": "旅行装 · 80 ml"
+        }
+      ],
+      "fact": "局部预处理",
+      "proof": "产品背标与使用说明",
+      "limit": "不承诺绝对效果",
+      "price": 49,
+      "store": "抖音旗舰店",
+      "code": "SP-0620",
+      "id": "G1"
+    },
+    {
+      "n": "柔护洗衣液",
+      "img": 5,
+      "variants": [
+        {
+          "id": "G2-S1",
+          "name": "标准装 · 300 ml"
+        },
+        {
+          "id": "G2-S2",
+          "name": "旅行装 · 80 ml"
+        }
+      ],
+      "fact": "按量取用",
+      "proof": "产品背标与使用说明",
+      "limit": "不承诺绝对效果",
+      "price": 69,
+      "store": "抖音旗舰店",
+      "code": "SP-0621",
+      "id": "G2"
+    },
+    {
+      "n": "浴室清洁喷雾",
+      "img": 6,
+      "variants": [
+        {
+          "id": "G3-S1",
+          "name": "标准装 · 300 ml"
+        },
+        {
+          "id": "G3-S2",
+          "name": "旅行装 · 80 ml"
+        }
+      ],
+      "fact": "喷头可调",
+      "proof": "产品背标与使用说明",
+      "limit": "不承诺绝对效果",
+      "price": 39,
+      "store": "抖音旗舰店",
+      "code": "SP-0622",
+      "id": "G3"
+    },
+    {
+      "n": "柠檬洗洁露",
+      "img": 7,
+      "variants": [
+        {
+          "id": "G4-S1",
+          "name": "标准装 · 300 ml"
+        },
+        {
+          "id": "G4-S2",
+          "name": "旅行装 · 80 ml"
+        }
+      ],
+      "fact": "按压泵口",
+      "proof": "产品背标与使用说明",
+      "limit": "不承诺绝对效果",
+      "price": 29,
+      "store": "抖音旗舰店",
+      "code": "SP-0623",
+      "id": "G4"
+    }
+  ],
+  "watched": [
+    {
+      "n": "一颗橙的家",
+      "group": "重点关注",
+      "on": true
+    },
+    {
+      "n": "晴天洗衣房",
+      "group": "重点关注",
+      "on": true
+    },
+    {
+      "n": "木木收纳记",
+      "group": "重点关注",
+      "on": true
+    },
+    {
+      "n": "阿梨的生活志",
+      "group": "同类品牌",
+      "on": true
+    },
+    {
+      "n": "在家慢慢过",
+      "group": "同类品牌",
+      "on": false
+    },
+    {
+      "n": "好好住日记",
+      "group": "同类品牌",
+      "on": false
+    }
+  ],
+  "works": [
+    {
+      "id": "W1",
+      "platform": "抖音",
+      "title": "白衬衫沾上咖啡，第一步怎么做？",
+      "author": "一颗橙的家",
+      "product": "G1",
+      "source": [
+        "榜单",
+        "竞品动态",
+        "分享链接"
+      ],
+      "median24h": 300,
+      "interactions24h": 1080,
+      "proposal": "同一件白衬衫，实拍咖啡渍从沾染到处理的全过程。"
+    },
+    {
+      "id": "W2",
+      "platform": "小红书",
+      "title": "阴雨天晾毛巾，记住这三个细节",
+      "author": "晴天洗衣房",
+      "product": "G2",
+      "source": [
+        "榜单"
+      ],
+      "median24h": 560,
+      "interactions24h": 1568,
+      "proposal": "用三张图对比毛巾的脱水、间距和通风条件。"
+    },
+    {
+      "id": "W3",
+      "platform": "抖音",
+      "title": "水龙头上的水印，一块布能擦干净吗？",
+      "author": "木木收纳记",
+      "product": "G3",
+      "source": [
+        "榜单"
+      ],
+      "median24h": 435,
+      "interactions24h": 957,
+      "proposal": "固定机位拍左右两侧，用近景记录擦拭差异。"
+    },
+    {
+      "id": "W4",
+      "platform": "小红书",
+      "title": "通勤包里，我会随身带哪三样？",
+      "author": "阿梨的生活志",
+      "product": "G1",
+      "source": [
+        "榜单"
+      ],
+      "median24h": 810,
+      "interactions24h": 1539,
+      "proposal": "以包内收纳为线索，说明便携装适用的面料。"
+    },
+    {
+      "id": "W5",
+      "platform": "抖音",
+      "title": "厨房油污清洁，先从锅底开始",
+      "author": "在家慢慢过",
+      "product": "G4",
+      "source": [
+        "榜单"
+      ],
+      "median24h": 1200,
+      "interactions24h": 3840,
+      "proposal": "用煎锅实拍油膜清洁前后的区别。"
+    },
+    {
+      "id": "W6",
+      "platform": "小红书",
+      "title": "小厨房也能拥有清爽的水槽",
+      "author": "好好住日记",
+      "product": "G4",
+      "source": [
+        "榜单"
+      ],
+      "median24h": 960,
+      "interactions24h": 2496,
+      "proposal": "围绕饭后十分钟，展示水槽收尾步骤。"
+    },
+    {
+      "id": "W7",
+      "platform": "小红书",
+      "title": "一平米家务间的收纳顺序",
+      "author": "一颗橙的家",
+      "product": "G2",
+      "source": [
+        "榜单"
+      ],
+      "median24h": 720,
+      "interactions24h": 1152,
+      "proposal": "把高频用品放在手边，拍出拿取动线。"
+    },
+    {
+      "id": "W8",
+      "platform": "抖音",
+      "title": "淋浴房玻璃，洗完澡顺手刮一遍",
+      "author": "晴天洗衣房",
+      "product": "G3",
+      "source": [
+        "榜单"
+      ],
+      "median24h": 460,
+      "interactions24h": 644,
+      "proposal": "记录玻璃表面水滴到刮干的过程。"
+    }
+  ],
+  "history24h": [
+    220,
+    240,
+    260,
+    280,
+    290,
+    310,
+    340,
+    360,
+    380,
+    420
+  ],
+  "budget": {
+    "limit": 100,
+    "settled": 60,
+    "held": 30,
+    "request": 15,
+    "receipt": 22
+  }
+}

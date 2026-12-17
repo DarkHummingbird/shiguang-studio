@@ -1,0 +1,94 @@
+.reviewInfo {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: #f5f6ff;
+  border: 1px solid #e5e7fd;
+  border-radius: 12px;
+  margin: 16px 0;
+  padding: 15px;
+  overflow-wrap: anywhere;
+}
+.reviewInfo img {
+  display: block;
+  width: 78px;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+.reviewInfo p {
+  margin: 5px 0 0;
+}
+.reviewInfo .grow {
+  min-width: 180px;
+}
+.inboxModes,
+.collaborators,
+.confirmItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.collaborators {
+  border: 1px solid #e6e7ef;
+  border-radius: 12px;
+  padding: 14px;
+}
+.collaborators label,
+.confirmItem {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.collaborators p {
+  margin: 0;
+}
+.confirmItem {
+  padding: 12px;
+  background: #f6f7fc;
+  border-radius: 8px;
+}
+.inboxModes [aria-pressed="true"] {
+  background: #ebebff;
+  color: #4942d4;
+  border-color: #ddddff;
+}
+.queueFilter {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.queueFilter > select {
+  width: auto;
+  max-width: 180px;
+}
+.teamHint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 15px;
+  background: #fff7e6;
+  color: #704909;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+@media (max-width: 650px) {
+  .queueFilter > select {
+    width: 46%;
+  }
+  .inboxModes {
+    gap: 5px;
+  }
+  .reviewInfo {
+    padding: 10px;
+  }
+  .reviewInfo img {
+    width: 60px;
+    height: 60px;
+  }
+}

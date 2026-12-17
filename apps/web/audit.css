@@ -1,0 +1,162 @@
+.drawer-error {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  padding: 12px;
+  background: #fff2ec;
+  color: #9b3527;
+  border-radius: 10px;
+}
+.auditbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 10px 0 16px;
+}
+.auditbar h3 {
+  margin: 0 auto 0 0;
+}
+.auditbar input,
+.auditbar select {
+  max-width: 185px;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.board > div {
+  background: #f5f6fc;
+  border-radius: 14px;
+  padding: 14px;
+  min-width: 0;
+}
+.board section {
+  padding: 12px;
+  margin-top: 12px;
+}
+.board h4 {
+  margin: 8px 0;
+}
+.board section p {
+  font-size: 12px;
+}
+.metric .sparkline {
+  position: absolute;
+  right: 15px;
+  bottom: 18px;
+  width: 38%;
+  height: 45px;
+}
+.unread {
+  position: absolute;
+  background: #ef6445;
+  right: 6px;
+  top: 5px;
+  width: 8px;
+  height: 8px;
+  border: 1px solid white;
+  border-radius: 50%;
+}
+.notice-icon {
+  position: relative;
+}
+.nav small {
+  margin-left: auto;
+  padding: 2px 7px;
+  background: #efedff;
+  color: var(--p);
+  border-radius: 6px;
+}
+.row.wrap {
+  flex-wrap: wrap;
+}
+.subtle {
+  font-size: 12px;
+  color: var(--muted, #69748a);
+}
+.pagecheck {
+  display: block;
+  margin-bottom: 10px;
+}
+.guide {
+  font-size: 13px;
+  color: var(--p);
+}
+@media (max-width: 1140px) {
+  .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .guide {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+  .auditbar select,
+  .auditbar input {
+    max-width: 100%;
+  }
+  .metric .sparkline {
+    display: none;
+  }
+}
+.slotgrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 14px;
+}
+.slotgrid > div {
+  min-height: 80px;
+  background: #f7f8fb;
+  border-radius: 10px;
+  padding: 8px;
+}
+.slotgrid .now {
+  background: #eeeaff;
+}
+.slotgrid button {
+  display: block;
+  background: white;
+  text-align: left;
+  padding: 6px;
+  font-size: 12px;
+  margin-top: 6px;
+  white-space: normal;
+  height: auto;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.slotgrid [draggable="true"] {
+  color: #6651db;
+  cursor: grab;
+}
+.resulttable {
+  overflow-x: auto;
+}
+.resulttable table {
+  width: 100%;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.resulttable td,
+.resulttable th {
+  text-align: left;
+  padding: 8px;
+}
+.resulttable meter {
+  width: 60px;
+}
+.resulttable meter::-webkit-meter-optimum-value {
+  background: #6756dc;
+}
+@media (max-width: 850px) {
+  .slotgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

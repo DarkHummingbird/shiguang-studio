@@ -1,0 +1,109 @@
+.freeedit {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid #e1e4f1;
+  border-radius: 14px;
+  background: #fbfbff;
+}
+.scrollcut {
+  overflow: auto;
+  margin: 4px 0 14px;
+}
+.cutmarks {
+  display: flex;
+  justify-content: space-between;
+  font:
+    11px ui-monospace,
+    monospace;
+  color: #768198;
+  margin-bottom: 7px;
+}
+.lane {
+  background: repeating-linear-gradient(
+    90deg,
+    #ebecf6 0 1px,
+    #f3f5fb 1px 8.333%
+  );
+  height: 34px;
+  position: relative;
+  margin: 4px 0;
+  border-radius: 6px;
+}
+.lane .clip {
+  position: absolute;
+  display: block;
+  height: 32px;
+  top: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  white-space: nowrap;
+  cursor: grab;
+  color: #453c9e;
+  background: #ddd9ff;
+  font-size: 12px;
+  padding: 0 4px;
+  border: 1px solid white;
+  border-radius: 6px;
+  touch-action: none;
+}
+.lane .音频 {
+  background: #c2efe4;
+  color: #196251;
+}
+.lane .文字,
+.lane .word {
+  background: #ffedc8;
+  color: #8c5518;
+}
+.lane .视频 {
+  background: #c8e3ff;
+  color: #144d89;
+}
+.lane .chosen {
+  box-shadow: inset 0 0 0 2px #6050da;
+}
+.lane .muted {
+  opacity: 0.5;
+}
+.needle {
+  position: absolute;
+  top: 12px;
+  bottom: 0;
+  width: 2px;
+  background: #ec6776;
+  pointer-events: none;
+}
+.wordselect {
+  max-width: 100%;
+}
+.supertext {
+  background: #151c36ca;
+  color: white;
+  padding: 4px;
+  border-radius: 5px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.editclip {
+  border: 0;
+  padding: 0;
+  margin: 12px 0;
+  min-width: 0;
+}
+.editclip input,
+.editclip select,
+.sgcols input,
+.sgcols select {
+  width: 100%;
+  min-width: 0;
+}
+.sgcols {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.freeedit p {
+  font-size: 12px;
+}
+.freeedit input[type="range"] {
+  accent-color: #6050da;
+}
