@@ -2,7 +2,9 @@ import React, { useEffect, useState, createContext, useContext } from "react";
 import { X, ArrowRight } from "lucide-react";
 export const Context = createContext<any>(null),
   useApp = () => useContext(Context);
+export const preview = (globalThis as any).__sgPreview;
 export function scoped(url: string) {
+  if (preview) return preview.resource(url);
   let id = sessionStorage.getItem("sg-brand");
   return id
     ? url + (url.includes("?") ? "&" : "?") + "brand=" + encodeURIComponent(id)
@@ -11,6 +13,7 @@ export function scoped(url: string) {
 export async function api(path: string, body?: any, key = crypto.randomUUID()) {
   if (path === "login" || path === "logout")
     sessionStorage.removeItem("sg-brand");
+  if (preview) return preview.request(path, body, key);
   const r = await fetch(
     scoped("/api/" + path),
     body === undefined
@@ -40,7 +43,7 @@ export function Pic({ i = 4, c = "thumb" }: any) {
       <span
         className="crop"
         style={{
-          backgroundImage: "url(/atlas.jpg)",
+          backgroundImage: preview ? "url(./app/atlas.jpg)" : "url(/atlas.jpg)",
           backgroundSize: "400% 400%",
           backgroundPosition:
             ((i % 4) * 100) / 3 + "% " + (Math.floor(i / 4) * 100) / 3 + "%",

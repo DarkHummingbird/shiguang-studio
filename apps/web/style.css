@@ -8,8 +8,8 @@ body {
   font:
     14px/1.6 -apple-system,
     BlinkMacSystemFont,
-    'PingFang SC',
-    'Microsoft YaHei',
+    "PingFang SC",
+    "Microsoft YaHei",
     sans-serif;
   --b: #e5e8f0;
   --p: #5751d8;
@@ -1006,7 +1006,7 @@ blockquote {
 .focus {
   outline: 2px solid var(--p);
 }
-input[type='range'] {
+input[type="range"] {
   accent-color: var(--p);
   padding: 0;
 }
@@ -1247,5 +1247,59 @@ input[type='range'] {
   }
   .hero {
     aspect-ratio: 1.32;
+  }
+}
+.compactModules,
+.mobileName {
+  display: none;
+}
+.onlineLogin {
+  margin: 5vh auto;
+}
+.onlineLogin button {
+  margin: 3px 0;
+  width: 100%;
+}
+@media (max-width: 940px) {
+  .compactModules {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    background: white;
+    border-bottom: 1px solid var(--b);
+    padding: 8px 2.8%;
+    gap: 3px;
+  }
+  .compactModules button {
+    border: 0;
+    padding: 7px 0;
+    color: #46516b;
+    font-size: 12px;
+  }
+  .compactModules svg,
+  .mobileName {
+    color: var(--p);
+  }
+  .compactModules [aria-current] {
+    color: var(--p);
+    background: #efefff;
+  }
+  .mobileName {
+    display: inline;
+    font-size: 15px;
+  }
+  header button:has(.mobileName) {
+    width: auto;
+  }
+}
+@media (max-width: 600px) {
+  .compactModules button {
+    flex-direction: column;
+    font-size: 11px;
+    gap: 3px;
+  }
+}
+@media (max-width: 460px) {
+  .mobileName {
+    display: none;
   }
 }

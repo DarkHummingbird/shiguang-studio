@@ -1,3 +1,4 @@
+import { scoped } from './ui'
 import React, { useState } from 'react'
 import { useApp, Form, Line, Pic, file, money, Empty } from './ui'
 import { Evidence } from './intel'
@@ -264,7 +265,9 @@ export function ModelPanel({ p }: any) {
             {j.proposal.asset && (
               <img width="65" src={file(j.proposal.asset)} />
             )}
-            {j.model === '声音' && <audio controls src="/api/voice" />}
+            {j.model === '声音' && (
+              <audio controls src={scoped('/api/voice')} />
+            )}
             {j.applied ? (
               <span className="tag green">已采用</span>
             ) : (

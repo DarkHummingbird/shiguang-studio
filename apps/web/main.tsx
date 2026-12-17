@@ -53,6 +53,7 @@ import {
 } from "lucide-react";
 import {
   api,
+  preview,
   Context,
   Drawer,
   Form,
@@ -95,7 +96,7 @@ const enabled = routes.map((_, i) => i);
 const loginKey = location.hash.startsWith("#login/")
   ? location.hash.slice(7)
   : null;
-if (loginKey) history.replaceState(null, "", "/");
+if (loginKey) history.replaceState(null, "", location.pathname);
 function App() {
   const [dirty, markDirty] = useState(false);
   const [d, set] = useState<any>(),
@@ -154,7 +155,7 @@ function App() {
       if (!valid()) return;
       if (e.status === 403 && sessionStorage.getItem("sg-brand")) {
         sessionStorage.removeItem("sg-brand");
-        history.replaceState(null, "", "/");
+        history.replaceState(null, "", location.pathname);
         location.reload();
         return;
       }
@@ -247,18 +248,42 @@ function App() {
     <Context.Provider value={ctx}>
       {!d ? (
         d === null ? (
-          <section className="login">
+          <section className={preview ? "login onlineLogin" : "login"}>
             {logo}
             <h2>进入内容运营工作台</h2>
-            <p>本地样例空间 · 请使用对应成员的登录码</p>
-            <Form
-              fields={[["key", "登录码", "", "password"]]}
-              submit="进入拾光"
-              onSave={async (a) => {
-                await api("login", a);
-                await refresh();
-              }}
-            />
+            {preview ? (
+              <>
+                <p>选择身份继续体验。仅使用示例资料，修改只保存在此浏览器。</p>
+                {preview.people().map((m) => (
+                  <button
+                    key={m.key}
+                    onClick={async () => {
+                      await api("login", { key: m.key });
+                      await refresh();
+                    }}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+                <p>
+                  <button className="link" onClick={preview.reset}>
+                    恢复初始数据
+                  </button>
+                </p>
+              </>
+            ) : (
+              <p>本地样例空间 · 请使用对应成员的登录码</p>
+            )}
+            {!preview && (
+              <Form
+                fields={[["key", "登录码", "", "password"]]}
+                submit="进入拾光"
+                onSave={async (a) => {
+                  await api("login", a);
+                  await refresh();
+                }}
+              />
+            )}
           </section>
         ) : (
           <Empty>正在加载工作空间…</Empty>
@@ -321,10 +346,11 @@ function App() {
                     return;
                   epoch.current++;
                   await api("logout", {});
+                  toggle(false);
                   epoch.current++;
                   markDirty(false);
                   set(null);
-                  history.replaceState(null, "", "/");
+                  history.replaceState(null, "", location.pathname);
                   setRoute("");
                 }}
               >
@@ -341,6 +367,7 @@ function App() {
                   onClick={() => toggle(!nav)}
                 >
                   <Menu />
+                  <strong className="mobileName">拾光</strong>
                 </button>
                 <b>{routes[i][0]}</b>
                 <ChevronRight />
@@ -395,6 +422,20 @@ function App() {
                 )}
               </div>
             </header>
+            {i === 0 && j === 0 && !id && !nav && !route.includes("//") && (
+              <nav className="compactModules" aria-label="工作台快捷入口">
+                {routes.map(([name, Icon], index) => (
+                  <button
+                    key={index}
+                    aria-current={index === 0 ? "page" : undefined}
+                    onClick={() => go(index)}
+                  >
+                    <Icon size={17} />
+                    {name}
+                  </button>
+                ))}
+              </nav>
+            )}
             <article key={route}>
               {waiting && (
                 <div className="teamHint">
@@ -408,7 +449,12 @@ function App() {
                 <div>
                   <h1>{!i && !j ? "你好，" + u.name : routes[i][0]}</h1>
                   <p>
-                    {d.today}　·　{d.name}　 <em>模拟数据 · 本地运行</em>
+                    {d.today}　·　{d.name}　{" "}
+                    <em>
+                      {preview
+                        ? "在线体验 · 请使用示例资料"
+                        : "模拟数据 · 本地运行"}
+                    </em>
                   </p>
                 </div>
                 {!i && (
@@ -1355,7 +1401,7 @@ function Project({ p }: any) {
                         release: p.release,
                       });
                       if (r) {
-                        go(5, 1, r.duplicate ? "/" + r.id : "");
+                        go(5, 1, "/" + r.id);
                         if (r.duplicate)
                           msg("该作品已登记，已定位至记录 #" + r.id);
                       }

@@ -1,4 +1,4 @@
-import { scoped } from "./ui";
+import { scoped, preview } from "./ui";
 import React, { useEffect, useState, useRef } from "react";
 import { useApp, api, Line, Form, Empty, file, money } from "./ui";
 import { ArrowUp, ArrowDown, Plus, Trash2 } from "lucide-react";
@@ -52,7 +52,12 @@ export function Output({ p }: any) {
                 ))}
             </div>
           )}
-          <p>成品预览 · {j.files["delivery.zip"].slice(0, 16)}</p>
+          <p>
+            {preview && p.format === "视频"
+              ? "分镜快览 · 无声缩时"
+              : "成品预览"}{" "}
+            · {j.files["delivery.zip"].slice(0, 16)}
+          </p>
           {ops &&
             v &&
             d.releases.some((r) => !r.withdrawn && r.version === v.id) && (

@@ -6,7 +6,7 @@ export function Brands() {
     if (dirty && !confirm("仍有未保存修改，切换品牌将离开本页。继续吗？"))
       return;
     sessionStorage.setItem("sg-brand", id);
-    history.replaceState(null, "", "/");
+    history.replaceState(null, "", location.pathname);
     location.reload();
   }
   function edit(r?) {
