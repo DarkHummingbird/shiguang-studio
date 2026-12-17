@@ -1,6 +1,6 @@
 <div align="center">
   <img src="docs/cover.svg" width="100%" alt="拾光 Studio · AI 电商内容运营平台" />
-  <p><a href="#产品体验">产品体验</a>　 ·　 <a href="#本地运行">本地运行</a>　 ·　 <a href="docs/操作手册.md">操作手册</a>　 ·　 <a href="docs/公开说明.md">开发与验证</a></p>
+  <p><a href="https://darkhummingbird.github.io/shiguang-studio/"><strong>在线体验 ↗</strong></a>　 ·　 <a href="#产品体验">产品体验</a>　 ·　 <a href="#本地运行">本地运行</a>　 ·　 <a href="docs/操作手册.md">操作手册</a>　 ·　 <a href="docs/公开说明.md">开发与验证</a></p>
 </div>
 
 ## 拾光 · AI 电商内容运营平台

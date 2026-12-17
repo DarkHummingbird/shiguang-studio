@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>拾光 Studio · AI 电商内容运营平台</title>
+    <meta
+      name="description"
+      content="从一件沾了咖啡的白衬衫开始，体验拾光的选题、双端制作、审片和七日复盘。"
+    />
+    <meta name="theme-color" content="#1c2251" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%235751d8'/%3E%3Cpath d='M8 28l4-11m5 11 7-19m2 16 4-11' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="tour.css" />
+    <script defer src="tour.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a class="brand" href="./" aria-label="拾光首页"
+          ><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true">
+            <g stroke-width="7" stroke-linecap="round">
+              <path d="M4 26l4-11" stroke="#a09aff" />
+              <path d="M15 26l7-20" stroke="#5751d8" />
+              <path d="M28 22l5-14" stroke="#25bda9" />
+            </g></svg
+          >拾光 <small>STUDIO</small></a
+        >
+        <div class="links">
+          <a href="https://github.com/DarkHummingbird/shiguang-studio#本地运行"
+            >本地运行</a
+          ><a href="https://github.com/DarkHummingbird/shiguang-studio"
+            >GitHub ↗</a
+          >
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <span>AI 电商内容运营平台</span>
+          <h1>从一件沾了咖啡的白衬衫开始</h1>
+          <p>跟着一款去渍喷雾，体验运营、编导和审核人如何一起完成一次推广。</p>
+        </div>
+        <svg viewBox="0 0 310 160" aria-hidden="true">
+          <g fill="none" stroke="#b4b7ff" opacity=".28">
+            <circle cx="162" cy="80" r="76" />
+            <circle cx="162" cy="80" r="103" />
+            <circle cx="162" cy="80" r="130" />
+          </g>
+          <g transform="translate(80 26) rotate(-12 48 56)">
+            <rect width="101" height="116" rx="12" fill="#b3b1fc" />
+            <rect x="9" y="9" width="83" height="78" rx="6" fill="#504caf" />
+            <path d="M44 36l20 12-20 12z" fill="white" />
+            <path
+              d="M14 100h49"
+              stroke="#6a62cf"
+              stroke-linecap="round"
+              stroke-width="6"
+            />
+          </g>
+          <g transform="translate(149 19) rotate(9 48 60)">
+            <rect width="98" height="122" rx="12" fill="#f3f3ff" />
+            <rect x="8" y="8" width="82" height="78" rx="8" fill="#ffdbb3" />
+            <path
+              d="M21 34l17-9a11 11 0 0 0 22 0l17 9-7 17-6-3v22H34V48l-6 3z"
+              fill="white"
+            />
+            <path d="M43 44q4-5 8 0t-3 8q-7 0-5-8" fill="#995632" />
+            <path
+              d="M14 98h61m-61 10h38"
+              stroke="#a6a4e5"
+              stroke-linecap="round"
+              stroke-width="5"
+            />
+          </g>
+          <circle cx="235" cy="116" r="21" fill="#66e0ca" />
+          <path
+            d="M226 116l6 6 12-13"
+            fill="none"
+            stroke="#183d54"
+            stroke-width="4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </section>
+      <nav aria-label="体验步骤"></nav>
+      <div class="desk">
+        <section id="panel" aria-labelledby="title">
+          <div class="eyebrow" id="role"></div>
+          <h2 id="title" tabindex="-1"></h2>
+          <p id="intro"></p>
+          <div id="action"></div>
+          <div class="controls">
+            <button id="back">上一步</button><button id="next"></button>
+          </div>
+        </section>
+        <figure>
+          <div class="row">
+            <figcaption id="caption"></figcaption>
+            <button id="expand">放大查看 ↗</button>
+          </div>
+          <button id="preview" aria-label="放大界面截图">
+            <img id="shot" alt="" />
+          </button>
+        </figure>
+      </div>
+      <noscript
+        >请启用 JavaScript 体验操作，或直接查看
+        <a href="https://github.com/DarkHummingbird/shiguang-studio"
+          >项目介绍与截图</a
+        >。</noscript
+      >
+      <footer class="row">
+        <span
+          >互动演示仅在当前页面计算，配图为产品实拍界面。不会调用模型、存储输入或对外发布。</span
+        ><a href="https://github.com/DarkHummingbird">DarkHummingbird ↗</a>
+      </footer>
+    </main>
+    <dialog aria-label="查看产品截图">
+      <div class="row">
+        <strong id="largeTitle"></strong><button id="close">关闭 ×</button>
+      </div>
+      <div class="zoom"><img id="large" alt="" /></div>
+    </dialog>
+  </body>
+</html>
