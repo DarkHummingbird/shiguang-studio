@@ -62,7 +62,7 @@ try {
   await p.goto(base + "/#login/" + keys.林晓);
   await click("系统设置");
   for (const platform of ["抖音", "小红书"]) {
-    await click("添加账号");
+    await click("添加运营账号");
     await field("platform").selectOption(platform);
     await fill("name", "清禾");
     await submit();
@@ -240,12 +240,10 @@ try {
     1,
   );
   let root = await p.locator(".org").textContent();
-  await click("切换工作空间品牌");
-  await click("新建品牌");
+  await click("系统设置");
+  await click("添加品牌");
   await fill("name", "清禾二店");
-  await click("确认创建品牌");
-  await dialog.waitFor({ state: "hidden" });
-  await click("切换工作空间品牌");
+  await click("确认添加品牌");
   await click("切换品牌");
   await p.locator(".org").filter({ hasText: "清禾二店" }).waitFor();
   let child = await p.evaluate(
@@ -259,7 +257,7 @@ try {
     0,
   );
   assert.equal(child.feeds.length, 3);
-  await click("切换工作空间品牌");
+  await click("品牌管理");
   await click("切换品牌");
   await p.locator(".org").filter({ hasText: root }).waitFor();
   assert.deepEqual(errors, []);

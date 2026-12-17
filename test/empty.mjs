@@ -24,7 +24,7 @@ try {
     wait = (n) => p.getByText(n, { exact: true }).first().waitFor()
   await p.goto(base + '/#login/' + keys.林晓)
   await click('系统设置')
-  await click('添加账号')
+  await click('添加运营账号')
   await fill('name', '新账号')
   await p.locator('dialog .pri').click()
   await wait('抖音 · 新账号')

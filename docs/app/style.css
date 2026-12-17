@@ -1303,3 +1303,59 @@ input[type="range"] {
     display: none;
   }
 }
+.brandName {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.org.singleBrand {
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+}
+.org .ava,
+.org svg {
+  flex-shrink: 0;
+}
+.brandCurrent {
+  padding: 16px 18px;
+  background: #f5f6ff;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.brandCurrent p {
+  margin: 8px 0 4px;
+}
+.brandCurrent .row {
+  margin-top: 14px;
+}
+.brandCurrent small,
+.brandSettings small {
+  color: #596582;
+}
+.brandSettings h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.brandSettings .head > div {
+  min-width: 0;
+}
+.brandPrompt {
+  margin: 18px 0 4px;
+}
+.brandPerson {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 0;
+}
+.brandPerson input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--p);
+}
+.me .link {
+  padding: 6px 3px;
+  font-size: 12px;
+}

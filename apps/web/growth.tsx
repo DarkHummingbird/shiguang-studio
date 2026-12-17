@@ -624,12 +624,97 @@ function Similar() {
   )
 }
 import { scoped } from './ui'
-import { Profiles } from './workspace'
+import { Profiles, BrandActions } from './workspace'
 function Access() {
-  let { u, d, admin, act, open } = useApp(),
+  let { u, d, admin, act, open, go } = useApp(),
     on = d.settings.subscriptions?.[u.id] !== false
   return (
     <>
+      {admin && (
+        <section>
+          <div className="head">
+            <h3>{d.name} · 运营账号权限</h3>
+            {d.brands.length > 1 && (
+              <div className="row">
+                <BrandActions />
+              </div>
+            )}
+          </div>
+          <p>
+            负责人可以访问全部账号。为其他成员选择可访问的账号后，他们仍按各自角色操作。
+          </p>
+          {!d.accounts.length && (
+            <button onClick={() => go(9)}>前往添加运营账号</button>
+          )}
+          {d.accounts.map((a) => (
+            <Line
+              key={a.id}
+              title={a.name}
+              sub={d.members
+                .filter(
+                  (m) =>
+                    !m.disabled &&
+                    (m.role === '负责人' ||
+                      !a.members ||
+                      a.members.includes(m.id)),
+                )
+                .map((m) => m.name)
+                .join('、')}
+            >
+              <button
+                onClick={() =>
+                  open(
+                    '可访问成员 · ' + a.name,
+                    <Form
+                      submit="保存访问范围"
+                      onSave={(b) =>
+                        act('grant', {
+                          id: a.id,
+                          members: d.members
+                            .filter((m) => b[m.id])
+                            .map((m) => m.id),
+                        })
+                      }
+                    >
+                      负责人始终可访问。未勾选的成员将无法查看该账号项目与记录。
+                      {d.members
+                        .filter((m) => m.role !== '负责人' && !m.disabled)
+                        .map((m) => (
+                          <label className="row" key={m.id}>
+                            <input
+                              type="checkbox"
+                              name={m.id}
+                              defaultChecked={
+                                !a.members || a.members.includes(m.id)
+                              }
+                            />
+                            {m.name} · {m.role}
+                          </label>
+                        ))}
+                    </Form>,
+                  )
+                }
+              >
+                调整权限
+              </button>
+            </Line>
+          ))}
+        </section>
+      )}
+      {!admin && (
+        <section>
+          <h3>
+            {d.name} · 我的角色是{u.role}
+          </h3>
+          <p>我能访问的运营账号</p>
+          {d.accounts.map((a) => (
+            <Line key={a.id} title={a.name} sub="" />
+          ))}
+          {!d.accounts.length && (
+            <Empty>暂无可访问的运营账号，请联系团队负责人。</Empty>
+          )}
+        </section>
+      )}
       <Profiles />
       <section>
         <Line title="我的竞品动态订阅" sub="关闭后保留系统故障提醒">
@@ -656,59 +741,6 @@ function Access() {
           />
         )}
       </section>
-      {admin && (
-        <section>
-          <h3>账号访问权限</h3>
-          {d.accounts.map((a) => (
-            <Line
-              key={a.id}
-              title={a.name}
-              sub={
-                a.members
-                  ?.map((id) => d.members.find((x) => x.id === id)?.name)
-                  .join('、') ?? '团队角色默认权限'
-              }
-            >
-              <button
-                onClick={() =>
-                  open(
-                    '账号授权范围',
-                    <Form
-                      submit="保存访问范围"
-                      onSave={(b) =>
-                        act('grant', {
-                          id: a.id,
-                          members: d.members
-                            .filter((m) => b[m.id])
-                            .map((m) => m.id),
-                        })
-                      }
-                    >
-                      负责人始终可访问。未勾选的成员将无法查看该账号项目与记录。
-                      {d.members
-                        .filter((m) => m.role !== '负责人')
-                        .map((m) => (
-                          <label className="row" key={m.id}>
-                            <input
-                              type="checkbox"
-                              name={m.id}
-                              defaultChecked={
-                                !a.members || a.members.includes(m.id)
-                              }
-                            />
-                            {m.name} · {m.role}
-                          </label>
-                        ))}
-                    </Form>,
-                  )
-                }
-              >
-                调整权限
-              </button>
-            </Line>
-          ))}
-        </section>
-      )}
     </>
   )
 }

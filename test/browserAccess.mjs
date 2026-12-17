@@ -9,7 +9,7 @@ try {
     let keys = JSON.parse(readFileSync(".local/" + team + ".json"))[team];
     await prepare(a);
     for (let name of ["韩宁", "周然", "陈珂", "许晴"]) {
-      await click("切换");
+      await click("切换身份");
       await field("key").fill(keys[name]);
       await click("进入拾光");
       await wait("你好，" + name);

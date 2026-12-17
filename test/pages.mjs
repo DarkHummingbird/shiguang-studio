@@ -173,12 +173,12 @@ try {
       assert.equal(views.length, 56);
     }
     await click("菜单");
-    await click("切换");
+    await click("切换身份");
     await click("空白团队 · 林晓 / 负责人");
     await wait("你好，林晓");
     assert.equal((await c.state()).products.length, 0);
     await click("菜单");
-    await click("切换");
+    await click("切换身份");
     await click("日常研究所 · 韩宁 / 运营");
     await wait("你好，韩宁");
     console.log("Pages 角色与团队 PASS");

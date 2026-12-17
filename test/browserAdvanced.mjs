@@ -13,15 +13,14 @@ try {
         for (let [key, val] of Object.entries(fields))
           await field(key).fill(val);
       },
-      brand = "切换工作空间品牌";
+      brand = "品牌管理";
     let root = await p.locator(".org").textContent();
-    await click(brand);
-    await click("新建品牌");
+    assert.equal(await p.locator("button.org").count(), 0);
+    await click("系统设置");
+    await click("添加品牌");
     await fill({ name: "初夏日用" });
-    await click("确认创建品牌");
-    await done();
-    await click(brand);
-    await wait("成员授权");
+    await click("确认添加品牌");
+    await wait("管理成员");
     await drawer.evaluate((el) =>
       Promise.all(el.getAnimations().map((a) => a.finished)),
     );
@@ -32,7 +31,7 @@ try {
     await click("切换品牌");
     await p.locator(".org").filter({ hasText: root }).waitFor();
     await click("系统设置");
-    await click("品牌与权限");
+    await click("品牌成员管理");
     await p.getByLabel("偏好层级").selectOption("商品");
     await p.getByLabel("偏好对象").selectOption("G1");
     await fill({ opening: "从细节开始", tone: "简明亲切", y: "65" });

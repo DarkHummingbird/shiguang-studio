@@ -265,7 +265,7 @@ export function register(app, raw) {
               "请重新生成登录码",
             );
           if (b.action === "addMember")
-            check(u.workspace === d.id, "请在默认品牌添加工作空间成员");
+            check(u.workspace === d.id, "请在默认品牌添加团队成员");
           let rotated;
           if (b.action === "rotateLogin") {
             check(admin(u) && u.workspace === d.id);

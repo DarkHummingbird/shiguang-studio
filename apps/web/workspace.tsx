@@ -1,7 +1,107 @@
 import React, { useState } from "react";
 import { useApp, Form, Line } from "./ui";
-export function Brands() {
-  let { d, u, admin, open, act, dirty, go } = useApp();
+import { ChevronsUpDown } from "lucide-react";
+
+export function BrandName() {
+  const { d, open } = useApp();
+  const label = (
+    <>
+      <span className="ava a1">{d.name[0]}</span>
+      <span className="brandName" title={d.name}>
+        {d.name}
+      </span>
+    </>
+  );
+  return d.brands.length > 1 ? (
+    <button
+      className="org"
+      aria-label="品牌管理"
+      title="切换品牌"
+      onClick={() => open("品牌管理", <Brands />)}
+    >
+      {label}
+      <ChevronsUpDown />
+    </button>
+  ) : (
+    <div className="org singleBrand" aria-label="当前品牌">
+      {label}
+    </div>
+  );
+}
+
+function EditBrand({ brand }: any) {
+  const { d, open, act } = useApp();
+  const members = d.members.filter((m) => !m.disabled && m.role !== "负责人");
+  return (
+    <Form
+      fields={
+        brand
+          ? []
+          : [
+              [
+                "name",
+                "品牌名称",
+                "",
+                "text",
+                { maxLength: 45, placeholder: "例如 清禾家居" },
+              ],
+            ]
+      }
+      submit={brand ? "保存品牌成员" : "确认添加品牌"}
+      onSave={async (x) => {
+        const result = await act(brand ? "brandAccess" : "brandCreate", {
+          name: x.name,
+          id: brand?.id,
+          members: members.filter((m) => x[m.id]).map((m) => m.id),
+        });
+        if (result)
+          open("品牌管理", <Brands added={brand ? undefined : result.id} />);
+      }}
+    >
+      {!brand && (
+        <p>
+          新品牌的商品、素材和运营账号单独管理。为当前品牌增加抖音或小红书账号，请选择「添加运营账号」。
+        </p>
+      )}
+      {members.length > 0 && (
+        <>
+          <h4 className="brandPrompt">谁能进入这个品牌？</h4>
+          <p>
+            团队负责人始终可以进入。其他成员沿用团队角色，具体账号可在该品牌的「品牌成员管理」中设置。
+          </p>
+          {members.map((m) => (
+            <label className="brandPerson" key={m.id}>
+              <input
+                type="checkbox"
+                name={m.id}
+                defaultChecked={brand?.access?.includes(m.id)}
+              />
+              {m.name} · {m.role}
+            </label>
+          ))}
+        </>
+      )}
+    </Form>
+  );
+}
+export function BrandActions({ inDrawer = false }) {
+  const { d, u, admin, open } = useApp();
+  return (
+    <>
+      {!inDrawer && d.brands.length > 1 && (
+        <button onClick={() => open("品牌管理", <Brands />)}>品牌管理</button>
+      )}
+      {admin && u.workspace === d.id && (
+        <button onClick={() => open("添加品牌", <EditBrand />)}>
+          添加品牌
+        </button>
+      )}
+    </>
+  );
+}
+
+function Brands({ added }: any) {
+  const { d, u, admin, open, dirty, go } = useApp();
   function change(id) {
     if (dirty && !confirm("仍有未保存修改，切换品牌将离开本页。继续吗？"))
       return;
@@ -9,80 +109,76 @@ export function Brands() {
     history.replaceState(null, "", location.pathname);
     location.reload();
   }
-  function edit(r?) {
-    let members = d.members.filter((m) => !m.disabled && m.role !== "负责人");
-    open(
-      r ? "分配品牌访问权限" : "创建独立品牌",
-      <Form
-        fields={r ? [] : [["name", "品牌名称"]]}
-        submit={r ? "更新品牌权限" : "确认创建品牌"}
-        onSave={(x) =>
-          act(r ? "brandAccess" : "brandCreate", {
-            name: x.name,
-            id: r?.id,
-            members: members.filter((m) => x[m.id]).map((m) => m.id),
-          })
-        }
-      >
-        <p>
-          工作空间负责人始终可访问。勾选其他成员后沿用原角色，账号范围在对应品牌设置。
-        </p>
-        {members.map((m) => (
-          <label key={m.id} className="field">
-            <span>
-              <input
-                type="checkbox"
-                name={m.id}
-                defaultChecked={r?.access?.includes(m.id)}
-              />{" "}
-              {m.name} · {m.role}
-            </span>
-          </label>
-        ))}
-      </Form>,
-    );
-  }
+  const others = d.brands.filter((r) => r.id !== d.id);
+
   return (
     <>
+      <div className="brandCurrent">
+        <small>当前品牌</small>
+        <h3>{d.name}</h3>
+        <p>
+          {admin ? "运营账号" : "我能访问的运营账号"} · {d.accounts.length}
+        </p>
+        {d.accounts.slice(0, 4).map((a) => (
+          <div key={a.id}>{a.name}</div>
+        ))}
+        {!d.accounts.length && (
+          <p>
+            {admin
+              ? "可以为这个品牌添加多个抖音和小红书账号。"
+              : "暂无可访问的运营账号，请联系负责人。"}
+          </p>
+        )}
+        <div className="row">
+          <button onClick={() => go(9)}>
+            {d.accounts.length > 4 ? "查看全部运营账号" : "团队与账号"}
+          </button>
+          {admin && <button onClick={() => go(9, 4)}>品牌成员管理</button>}
+        </div>
+      </div>
+      <div className="head">
+        <h3>其他品牌</h3>
+        <BrandActions inDrawer />
+      </div>
       <p>
-        当前品牌 · {d.name}
-        　切换仅影响本标签页。商品、素材、任务、预算和发布记录按品牌隔离。
+        切换只影响当前标签页。每个品牌单独管理商品、素材、任务、预算和发布记录。
       </p>
-      {d.brands.map((r) => (
-        <Line
-          key={r.id}
-          title={r.name + (r.id === u.workspace ? " · 默认品牌" : "")}
-          sub={
-            r.counts
-              ? "商品 " +
-                r.counts.goods +
-                "　待审核 " +
-                r.counts.pending +
-                "　已发布 " +
-                r.counts.published
-              : r.role
-          }
-        >
-          {r.access && r.id !== u.workspace && (
-            <button onClick={() => edit(r)}>成员授权</button>
-          )}
-          {r.id === d.id ? (
-            <span className="tag green">当前</span>
-          ) : (
+      {[...others]
+        .sort((a, b) => Number(b.id === added) - Number(a.id === added))
+        .map((r) => (
+          <Line
+            key={r.id}
+            title={r.name + (r.id === u.workspace ? " · 默认品牌" : "")}
+            sub={
+              r.id === added
+                ? "已添加，切换后就可以设置运营账号"
+                : r.counts
+                  ? "商品 " +
+                    r.counts.goods +
+                    "　待审核 " +
+                    r.counts.pending +
+                    "　已发布 " +
+                    r.counts.published
+                  : r.role
+            }
+          >
+            {r.access && r.id !== u.workspace && (
+              <button
+                onClick={() =>
+                  open("管理成员 · " + r.name, <EditBrand brand={r} />)
+                }
+              >
+                管理成员
+              </button>
+            )}
             <button className="pri" onClick={() => change(r.id)}>
               切换品牌
             </button>
-          )}
-        </Line>
-      ))}
-      <footer>
-        {admin && u.workspace === d.id && (
-          <button className="pri" onClick={() => edit()}>
-            新建品牌
-          </button>
-        )}
-        <button onClick={() => go(9, 4)}>品牌与权限</button>
-      </footer>
+          </Line>
+        ))}
+      {admin && d.id !== u.workspace && (
+        <p>需要添加品牌或调整品牌成员时，请先切换到默认品牌。</p>
+      )}
     </>
   );
 }

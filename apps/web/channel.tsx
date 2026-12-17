@@ -44,7 +44,7 @@ function Authorization() {
                           act("authorize", { ...v, id: a.id, enabled: true })
                         }
                       >
-                        授权仅在当前工作空间生效，不会访问外部平台。
+                        授权仅在当前品牌生效，不会访问外部平台。
                       </Form>,
                     )
                   }

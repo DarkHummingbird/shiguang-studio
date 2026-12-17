@@ -76,7 +76,7 @@ export function Routine() {
     d.products.length &&
     d.skus.some((x) => x.image && !x.revoked && x.until >= d.today);
   const steps = [
-    ["本方账号", d.accounts.length, 9],
+    ["运营账号", d.accounts.length, 9],
     ["商品与证据", d.skus.length, 7],
     ["绑定原图", ready, 7],
     ["关注竞品", d.watch.filter((a) => a.on).length, 2],
@@ -289,7 +289,7 @@ export function FlowStart({ t }) {
                 </label>
               ))
             ) : (
-              <Empty>请先添加本方账号</Empty>
+              <Empty>请先添加运营账号</Empty>
             )}
           </Form>,
         )

@@ -18,7 +18,7 @@ import {
 import { MissionEntry, MissionDesk, ReviewReport } from "./mission";
 import { Assistant } from "./assist";
 import "./scale.css";
-import { Brands, TaskStyle } from "./workspace";
+import { BrandName, BrandActions, TaskStyle } from "./workspace";
 import { scoped } from "./ui";
 import "./audit.css";
 import { Members, ProjectTools, Summary } from "./operations";
@@ -49,7 +49,6 @@ import {
   ArrowRight,
   Menu,
   Sparkles,
-  ChevronsUpDown,
 } from "lucide-react";
 import {
   api,
@@ -89,7 +88,7 @@ const routes: any[] = [
   [
     "系统设置",
     Settings2,
-    "团队与账号 审计日志 数据接入 模型与试点 品牌与权限 平台授权 自动化规则 组织治理 运行检查",
+    "团队与账号 审计日志 数据接入 模型与试点 品牌成员管理 平台授权 自动化规则 组织治理 运行检查",
   ],
 ];
 const enabled = routes.map((_, i) => i);
@@ -286,21 +285,13 @@ function App() {
             )}
           </section>
         ) : (
-          <Empty>正在加载工作空间…</Empty>
+          <Empty>正在加载团队数据…</Empty>
         )
       ) : (
         <>
           <aside className={nav ? "expand" : ""}>
             {logo}
-            <button
-              className="org"
-              aria-label="切换工作空间品牌"
-              onClick={() => open("工作空间与品牌", <Brands />)}
-            >
-              <span className="ava a1">{d.name[0]}</span>
-              {d.name}
-              <ChevronsUpDown />
-            </button>
+            <BrandName />
             {routes.map(
               ([n, I], k) =>
                 enabled.includes(k) && (
@@ -354,7 +345,7 @@ function App() {
                   setRoute("");
                 }}
               >
-                切换
+                切换身份
               </button>
             </div>
           </aside>
@@ -628,34 +619,77 @@ function Todo() {
   );
 }
 function Settings() {
-  let { d, j, admin } = useApp();
+  let { d, j, admin, go } = useApp();
+  if (j === 1)
+    return (
+      <section>
+        {!d.events?.length && (
+          <Empty>{admin ? "暂无审计记录" : "仅负责人可查看审计记录"}</Empty>
+        )}
+        {d.events?.map((x) => (
+          <Line
+            key={x.seq}
+            title={x.actor + " · " + x.action}
+            sub={x.object + " · " + new Date(x.at).toLocaleString()}
+          />
+        ))}
+      </section>
+    );
   return (
-    <section>
-      {!j && (
-        <>
-          {d.user.workspace === d.id && <Members />}
+    <>
+      <section className="brandSettings">
+        <div className="head">
+          <div>
+            <small>当前品牌</small>
+            <h2>{d.name}</h2>
+          </div>
+          <div className="row">
+            <BrandActions />
+          </div>
+        </div>
+        <div className="head">
+          <h3>
+            {admin ? "运营账号" : "我能访问的运营账号"} · {d.accounts.length}
+          </h3>
           <Extras account />
-        </>
-      )}
-      {j === 1 && !d.events?.length && (
-        <Empty>{admin ? "暂无审计记录" : "仅负责人可查看审计记录"}</Empty>
-      )}
-      {j
-        ? d.events?.map((x) => (
+        </div>
+        <p>
+          {admin
+            ? "同一品牌可以管理多个抖音和小红书账号，商品和素材可共用。"
+            : "这里只显示你有权访问的账号，具体操作取决于你的团队角色。"}
+        </p>
+        {d.accounts.map((a) => (
+          <Line key={a.id} title={a.name} sub={a.expired ? "授权已过期" : ""} />
+        ))}
+        {!d.accounts.length && (
+          <Empty>
+            {admin
+              ? "还没有运营账号，添加后就能为它安排内容。"
+              : "暂无可访问的运营账号，请联系团队负责人。"}
+          </Empty>
+        )}
+      </section>
+      <section>
+        <div className="head">
+          <h3>团队成员</h3>
+          <div className="row">
+            {d.user.workspace === d.id && <Members />}
+            {admin && <button onClick={() => go(9, 4)}>管理账号权限</button>}
+          </div>
+        </div>
+        {d.members
+          .filter((m) => !m.disabled || d.id === d.user.workspace)
+          .map((m) => (
             <Line
-              key={x.seq}
-              title={x.actor + " · " + x.action}
-              sub={x.object + " · " + new Date(x.at).toLocaleString()}
-            />
-          ))
-        : [...d.members, ...d.accounts].map((x) => (
-            <Line
-              key={x.id}
-              title={x.name}
-              sub={x.disabled ? "已停用" : x.role || x.platform}
-            />
+              key={m.id}
+              title={m.name}
+              sub={m.disabled ? "已停用" : m.role}
+            >
+              {m.id === d.user.id && <span className="tag green">我</span>}
+            </Line>
           ))}
-    </section>
+      </section>
+    </>
   );
 }
 function Home() {

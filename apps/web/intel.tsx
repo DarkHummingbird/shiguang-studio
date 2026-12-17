@@ -358,19 +358,19 @@ export function Extras({ account = false }: any) {
       <button
         onClick={() =>
           open(
-            "添加本方账号",
+            "添加运营账号",
             <Form
               fields={[
                 ["platform", "平台", "抖音", ["抖音", "小红书"]],
-                ["name", "账号名称"],
+                ["name", "运营账号名称"],
               ]}
-              submit="添加账号"
+              submit="添加运营账号"
               onSave={(a) => act("account", a)}
             />,
           )
         }
       >
-        添加账号
+        添加运营账号
       </button>
     ) : null;
   return ops ? (

@@ -136,7 +136,7 @@ export function planFor(d, t) {
     )
   )
     issues.push("需要可用的 SKU 原图与账号");
-  if (!d.accounts.length) issues.push("添加本方账号");
+  if (!d.accounts.length) issues.push("添加运营账号");
   return { issues, estimate: 0, minutes: issues.length ? 15 : 5 };
 }
 export function summary(d, now = Date.now()) {
